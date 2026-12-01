@@ -193,20 +193,17 @@
 
 </div>
 
-<div class="card mt-4">
+<details class="mt-4">
+    <summary class="btn btn-outline-primary">
+        Einnahme-Historie anzeigen
+    </summary>
 
-    <div class="card-header">
-        Einnahme-Historie
+    <div class="card mt-2">
+        <div class="card-body">
+            <ul id="entryList" class="list-group"></ul>
+        </div>
     </div>
-
-    <div class="card-body">
-
-        <ul id="entryList" class="list-group">
-        </ul>
-
-    </div>
-
-</div>
+</details>
     
 <script>
 
@@ -419,6 +416,21 @@ function changeMonth(direction) {
 
 }
 
+function deleteEntry(index) {
+
+    if (!confirm("Einnahme löschen?")) {
+        return;
+    }
+
+    let entries = getEntries();
+
+    entries.splice(index, 1);
+
+    saveEntries(entries);
+
+    renderCalendar();
+    renderEntryList();
+}
 
 function renderCalendar() {
 
