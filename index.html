@@ -144,50 +144,6 @@
 
     </div>
 
-    <!-- Tagesnotiz -->
-
-    <div class="card mb-4">
-
-        <div class="card-header">
-            Tagesnotiz
-        </div>
-    
-        <div class="card-body">
-    
-            <div class="row g-2">
-    
-                <div class="col-md-3">
-                    <input
-                        type="date"
-                        id="noteDate"
-                        class="form-control">
-                </div>
-    
-                <div class="col-md-7">
-                    <textarea
-                        id="dayNote"
-                        class="form-control"
-                        rows="2"
-                        placeholder="Wie war der Tag? Schmerzen? Besonderheiten?"></textarea>
-                </div>
-    
-                <div class="col-md-2">
-                    <button
-                        class="btn btn-warning w-100"
-                        onclick="saveDayNote()">
-    
-                        <i class="bi bi-journal-text"></i>
-                        Speichern
-    
-                    </button>
-                </div>
-    
-            </div>
-    
-        </div>
-    
-    </div>
-    
     <!-- Liste Medikamente -->
 
     <div class="card mb-4">
@@ -271,9 +227,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("takeDate").value =
         new Date().toISOString().split('T')[0];
 
-    document.getElementById("noteDate").value =
-        formatDate(new Date());
-    
     loadTablets();
     renderCalendar();
     renderEntryList();
@@ -333,46 +286,7 @@ function saveEntries(data) {
     );
 
 }
-
-function saveDayNote() {
-
-    const date =
-        document.getElementById("noteDate").value;
-
-    const note =
-        document.getElementById("dayNote").value.trim();
-
-    if (!date || !note) {
-        alert("Bitte Datum und Notiz angeben.");
-        return;
-    }
-
-    let notes = getNotes();
-
-    const existing =
-        notes.findIndex(n => n.date === date);
-
-    if (existing >= 0) {
-
-        notes[existing].note = note;
-
-    } else {
-
-        notes.push({
-            date: date,
-            note: note
-        });
-
-    }
-
-    saveNotes(notes);
-
-    renderCalendar();
-
-    alert("Notiz gespeichert.");
-
-}    
-    
+  
 function addTablet() {
 
     const name =
@@ -630,11 +544,15 @@ function renderCalendar() {
         });
 
         const noteIcon =
-        dayNote
-            ? `<div class="text-warning">
-                    <i class="bi bi-journal-text"></i>
-               </div>`
-            : '';
+    dayNote
+        ? `<div
+                class="text-warning"
+                title="Notiz vorhanden">
+
+                <i class="bi bi-journal-text"></i>
+
+           </div>`
+        : '';
         
         col.innerHTML = `
             <div class="card calendar-day ${isToday ? 'today' : ''}"
