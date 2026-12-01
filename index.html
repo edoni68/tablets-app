@@ -637,7 +637,9 @@ function renderCalendar() {
             : '';
         
         col.innerHTML = `
-            <div class="card calendar-day ${isToday ? 'today' : ''}">
+            <div class="card calendar-day ${isToday ? 'today' : ''}"
+                 style="cursor:pointer"
+                 onclick="showDayDetails('${dateStr}')">
                 <div class="card-body">
         
                     <div class="d-flex justify-content-between">
@@ -796,8 +798,206 @@ function renderEntryList() {
     });
 
 }
+
+function showDayDetails(dateStr) {
+
+    const entries = getEntries();
+    const notes = getNotes();
+
+    const dayEntries =
+        entries.filter(
+            e => e.date === dateStr
+        );
+
+    const dayNote =
+        notes.find(
+            n => n.date === dateStr
+        );
+
+    let html = `
+        <h5>${dateStr}</h5>
+        <hr>
+    `;
+
+    if (dayEntries.length > 0) {
+
+        html += `
+            <h6>Eingenommene Medikamente</h6>
+            <ul>
+        `;
+
+        dayEntries.forEach(entry => {
+
+            html += `
+                <li>
+                    ${entry.name}
+                    (${entry.mg} mg)
+                </li>
+            `;
+
+        });
+
+        html += "</ul>";
+    }
+
+    if (dayNote) {
+
+        html += `
+            <h6>Notiz</h6>
+        
+            <textarea
+                id="modalNote"
+                class="form-control"
+                rows="4">${dayNote ? dayNote.note : ''}</textarea>
+        
+            <div class="mt-3">
+        
+                <button
+                    class="btn btn-success"
+                    onclick="saveModalNote('${dateStr}')">
+        
+                    <i class="bi bi-save"></i>
+                    Speichern
+        
+                </button>
+        
+                <button
+                    class="btn btn-danger ms-2"
+                    onclick="deleteModalNote('${dateStr}')">
+        
+                    <i class="bi bi-trash"></i>
+                    Löschen
+        
+                </button>
+        
+            </div>
+        `;
+    }
+
+    if (
+        dayEntries.length === 0 &&
+        !dayNote
+    ) {
+
+        html += `
+            <div class="text-muted">
+                Keine Einträge vorhanden.
+            </div>
+        `;
+    }
+
+    document.getElementById(
+        "modalContent"
+    ).innerHTML = html;
+
+    const modal =
+        new bootstrap.Modal(
+            document.getElementById(
+                "dayModal"
+            )
+        );
+
+    modal.show();
+}
+
+function saveModalNote(dateStr) {
+
+    const note =
+        document.getElementById('modalNote')
+        .value.trim();
+
+    let notes = getNotes();
+
+    const index =
+        notes.findIndex(
+            n => n.date === dateStr
+        );
+
+    if (index >= 0) {
+
+        notes[index].note = note;
+
+    } else {
+
+        notes.push({
+            date: dateStr,
+            note: note
+        });
+
+    }
+
+    saveNotes(notes);
+
+    renderCalendar();
+
+    alert("Notiz gespeichert.");
+
+}
+
+function deleteModalNote(dateStr) {
+
+    if (!confirm("Notiz löschen?")) {
+        return;
+    }
+
+    let notes = getNotes();
+
+    notes = notes.filter(
+        n => n.date !== dateStr
+    );
+
+    saveNotes(notes);
+
+    renderCalendar();
+
+    const modalElement =
+        document.getElementById("dayModal");
+
+    const modal =
+        bootstrap.Modal.getInstance(
+            modalElement
+        );
+
+    modal.hide();
+
+}
+
     
 </script>
 
+<div class="modal fade"
+     id="dayModal"
+     tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Tagesdetails
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div id="modalContent"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>    
+    
 </body>
 </html>
