@@ -212,6 +212,12 @@ function debug(msg) {
     document.getElementById('debug').innerHTML += msg + "<br>";
 }
 
+function formatDate(date) {
+    return date.getFullYear() + "-" +
+        String(date.getMonth() + 1).padStart(2, '0') + "-" +
+        String(date.getDate()).padStart(2, '0');
+}
+
 function getTablets() {
     return JSON.parse(
         localStorage.getItem("tablets")
@@ -407,8 +413,7 @@ function renderCalendar() {
         const current =
             new Date(year, month, day);
 
-        const dateStr =
-            current.toISOString().split("T")[0];
+        const dateStr = formatDate(current);
 
         const dayEntries =
             entries.filter(
@@ -420,9 +425,9 @@ function renderCalendar() {
 
         col.className = "col-6 col-md-3 col-lg-2";
 
-        const isToday =
-            dateStr ===
-            new Date().toISOString().split("T")[0];
+        //const today = new Date();
+
+        const isToday = dateStr === formatDate(new Date());
 
         let badges = "";
 
