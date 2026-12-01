@@ -753,8 +753,13 @@ function showDayDetails(dateStr) {
 
         html += "</ul>";
     }
-
-    if (dayNote) {
+    else {
+        html += `
+            <div class="alert alert-light">
+                Keine Einnahmen für diesen Tag vorhanden.
+            </div>
+        `;
+    }
 
        html += `
             <h6>Notiz</h6>
@@ -793,19 +798,6 @@ function showDayDetails(dateStr) {
         
             </div>
         `;
-    }
-
-    if (
-        dayEntries.length === 0 &&
-        !dayNote
-    ) {
-
-        html += `
-            <div class="text-muted">
-                Keine Einträge vorhanden.
-            </div>
-        `;
-    }
 
     document.getElementById(
         "modalContent"
