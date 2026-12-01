@@ -556,11 +556,20 @@ function renderCalendar() {
         });
 
         const noteIcon =
+        dayNote
+            ? `<div class="text-warning">
+                    <i class="bi bi-journal-text"></i>
+               </div>`
+            : '';
+        
+        /*
+        const noteIcon =
             dayNote
                 ? `<span class="badge bg-warning text-dark">
                         <i class="bi bi-journal-text"></i>
                    </span>`
                 : '';
+        */
         
         col.innerHTML = `
             <div class="card calendar-day ${isToday ? 'today' : ''}"
