@@ -26,46 +26,435 @@
     h1 {
       text-align: center;
     }
+    
+    .calendar-day{
+        min-height:140px;
+    }
+    
+    .day-number{
+        font-weight:bold;
+        font-size:1.1rem;
+    }
+    
+    .badge-med{
+        display:block;
+        margin-top:4px;
+        text-align:left;
+    }
+    
+    .today{
+        border:2px solid #0d6efd;
+    }
 </style>
 </head>
 
 <body>
-<h1>Tabletten-Einnahme</h1>
-<p>Test</p>
-<i class="bi bi-house"></i>
-<i class="bi bi-calendar-week"></i>
-<i class="bi bi-gear"></i>
+<div class="container my-4">
 
-<button class="ms-1">
-    <i class="bi bi-calendar-week"></i> Kalender
-</button>
-<button class="ms-1">
-    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-calendar-week" viewBox="0 0 16 16">
-      <path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-5 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z"/>
-      <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/>
-    </svg> Kalendar
-</button>
+    <h1 class="mb-4">
+        <i class="bi bi-capsule-pill text-primary"></i>
+        Medikamentenplaner
+    </h1>
 
-<button class="btn btn-primary">
-    <i class="bi bi-calendar-date"></i>
-    Tag
-</button>
+    <!-- Medikament anlegen -->
+    <div class="card mb-4">
+        <div class="card-header">
+            Medikament hinzufügen
+        </div>
+        <div class="card-body">
 
-<button class="btn btn-primary">
-    <i class="bi bi-calendar-week"></i>
-    KW
-</button>
+            <div class="row g-2">
 
-<button class="btn btn-primary">
-    <i class="bi bi-calendar-month"></i>
-    Monat
-</button>
-    <div class="d-flex align-items-center gap-2">
-    <i class="bi bi-person-fill text-primary"></i>
-    <span>Edgar Donath</span>
+                <div class="col-md-6">
+                    <input
+                        type="text"
+                        id="tabletName"
+                        class="form-control"
+                        placeholder="Medikamentenname">
+                </div>
+
+                <div class="col-md-3">
+                    <input
+                        type="number"
+                        id="tabletMg"
+                        class="form-control"
+                        placeholder="mg">
+                </div>
+
+                <div class="col-md-3">
+                    <button
+                        class="btn btn-success w-100"
+                        onclick="addTablet()">
+
+                        <i class="bi bi-plus-circle"></i>
+                        Speichern
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Einnahme -->
+    <div class="card mb-4">
+
+        <div class="card-header">
+            Einnahme erfassen
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-2">
+
+                <div class="col-md-4">
+
+                    <input
+                        type="date"
+                        id="takeDate"
+                        class="form-control">
+
+                </div>
+
+                <div class="col-md-5">
+
+                    <select
+                        id="tabletSelect"
+                        class="form-select">
+                    </select>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <button
+                        class="btn btn-primary w-100"
+                        onclick="takeTablet()">
+
+                        <i class="bi bi-check-circle"></i>
+                        Einnahme bestätigen
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Liste Medikamente -->
+
+    <div class="card mb-4">
+        <div class="card-header">
+            Verfügbare Medikamente
+        </div>
+
+        <div class="card-body">
+
+            <ul
+                id="tabletList"
+                class="list-group">
+            </ul>
+
+        </div>
+    </div>
+
+
+    <!-- Kalender -->
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <button
+            class="btn btn-outline-primary"
+            onclick="changeMonth(-1)">
+
+            <i class="bi bi-chevron-left"></i>
+
+        </button>
+
+        <h3 id="monthTitle"></h3>
+
+        <button
+            class="btn btn-outline-primary"
+            onclick="changeMonth(1)">
+
+            <i class="bi bi-chevron-right"></i>
+
+        </button>
+
+    </div>
+
+    <div
+        id="calendar"
+        class="row g-2">
+    </div>
+
 </div>
+
+
 <script>
 
+let currentDate = new Date();
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    document.getElementById("takeDate").value =
+        new Date().toISOString().split('T')[0];
+
+    loadTablets();
+    renderCalendar();
+
+});
+
+
+function getTablets() {
+    return JSON.parse(
+        localStorage.getItem("tablets")
+    ) || [];
+}
+
+function saveTablets(data) {
+    localStorage.setItem(
+        "tablets",
+        JSON.stringify(data)
+    );
+}
+
+function getEntries() {
+
+    return JSON.parse(
+        localStorage.getItem("entries")
+    ) || [];
+
+}
+
+function saveEntries(data) {
+
+    localStorage.setItem(
+        "entries",
+        JSON.stringify(data)
+    );
+
+}
+
+
+function addTablet() {
+
+    const name =
+        document.getElementById("tabletName").value.trim();
+
+    const mg =
+        document.getElementById("tabletMg").value.trim();
+
+    if (!name || !mg) {
+        alert("Bitte Name und mg angeben.");
+        return;
+    }
+
+    const tablets = getTablets();
+
+    tablets.push({
+        id: Date.now(),
+        name,
+        mg
+    });
+
+    saveTablets(tablets);
+
+    document.getElementById("tabletName").value = "";
+    document.getElementById("tabletMg").value = "";
+
+    loadTablets();
+
+}
+
+
+function loadTablets() {
+
+    const tablets = getTablets();
+
+    const select =
+        document.getElementById("tabletSelect");
+
+    const list =
+        document.getElementById("tabletList");
+
+    select.innerHTML = "";
+    list.innerHTML = "";
+
+    tablets.forEach(t => {
+
+        const option =
+            document.createElement("option");
+
+        option.value = t.id;
+        option.textContent =
+            `${t.name} (${t.mg} mg)`;
+
+        select.appendChild(option);
+
+
+        const li =
+            document.createElement("li");
+
+        li.className =
+            "list-group-item d-flex justify-content-between align-items-center";
+
+        li.innerHTML = `
+            ${t.name}
+            <span class="badge bg-primary">
+                ${t.mg} mg
+            </span>
+        `;
+
+        list.appendChild(li);
+
+    });
+
+}
+
+
+function takeTablet() {
+
+    const tabletId =
+        Number(document.getElementById("tabletSelect").value);
+
+    const date =
+        document.getElementById("takeDate").value;
+
+    const tablets =
+        getTablets();
+
+    const tablet =
+        tablets.find(x => x.id === tabletId);
+
+    if (!tablet) {
+        alert("Bitte Medikament auswählen.");
+        return;
+    }
+
+    const entries =
+        getEntries();
+
+    entries.push({
+
+        date: date,
+        name: tablet.name,
+        mg: tablet.mg
+
+    });
+
+    saveEntries(entries);
+
+    renderCalendar();
+
+}
+
+
+function changeMonth(direction) {
+
+    currentDate.setMonth(
+        currentDate.getMonth() + direction
+    );
+
+    renderCalendar();
+
+}
+
+
+function renderCalendar() {
+
+    const calendar =
+        document.getElementById("calendar");
+
+    calendar.innerHTML = "";
+
+    const year =
+        currentDate.getFullYear();
+
+    const month =
+        currentDate.getMonth();
+
+    const firstDay =
+        new Date(year, month, 1);
+
+    const lastDay =
+        new Date(year, month + 1, 0);
+
+    document.getElementById(
+        "monthTitle"
+    ).innerHTML =
+
+        firstDay.toLocaleDateString(
+            "de-DE",
+            {
+                month: "long",
+                year: "numeric"
+            }
+        );
+
+    const entries = getEntries();
+
+    for (let day = 1; day <= lastDay.getDate(); day++) {
+
+        const current =
+            new Date(year, month, day);
+
+        const dateStr =
+            current.toISOString().split("T")[0];
+
+        const dayEntries =
+            entries.filter(
+                e => e.date === dateStr
+            );
+
+        const col =
+            document.createElement("div");
+
+        col.className = "col-6 col-md-3 col-lg-2";
+
+        const isToday =
+            dateStr ===
+            new Date().toISOString().split("T")[0];
+
+        let badges = "";
+
+        dayEntries.forEach(entry => {
+
+            badges += `
+                <span
+                class="badge bg-success badge-med">
+
+                ${entry.name}
+                (${entry.mg} mg)
+
+                </span>
+            `;
+
+        });
+
+        col.innerHTML = `
+            <div class="card calendar-day ${isToday ? 'today' : ''}">
+                <div class="card-body">
+
+                    <div class="day-number">
+                        ${day}
+                    </div>
+
+                    ${badges}
+
+                </div>
+            </div>
+        `;
+
+        calendar.appendChild(col);
+
+    }
+
+}
 </script>
+
 </body>
 </html>
