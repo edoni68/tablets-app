@@ -544,15 +544,11 @@ function renderCalendar() {
         });
 
         const noteIcon =
-    dayNote
-        ? `<div
-                class="text-warning"
-                title="Notiz vorhanden">
-
-                <i class="bi bi-journal-text"></i>
-
-           </div>`
-        : '';
+            dayNote
+                ? `<span class="badge bg-warning text-dark">
+                        <i class="bi bi-journal-text"></i>
+                   </span>`
+                : '';
         
         col.innerHTML = `
             <div class="card calendar-day ${isToday ? 'today' : ''}"
