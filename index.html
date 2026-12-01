@@ -559,6 +559,21 @@ function renderMonthlyStats() {
 
     let html = "";
 
+    const monthName =
+        currentDate.toLocaleDateString(
+            'de-DE',
+            {
+                month: 'long',
+                year: 'numeric'
+            }
+        );
+    
+    html = `
+        <h5 class="mb-3">
+            Statistik für ${monthName}
+        </h5>
+    ` + html;
+        
     tablets.forEach(tablet => {
 
         const daysTaken =
