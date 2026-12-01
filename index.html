@@ -116,11 +116,12 @@
     </details>
 
     <!-- Einnahme -->
-    <div class="card mb-4">
+    <details class="card mb-4">
 
-        <div class="card-header">
+        <summary class="card-header">
+            <i class="bi bi-capsule-pill text-primary"></i>
             Einnahme erfassen
-        </div>
+        </summary>
 
         <div class="card-body">
 
@@ -161,7 +162,7 @@
 
         </div>
 
-    </div>
+    </details>
 
     <!-- Liste Medikamente -->
 
@@ -237,12 +238,12 @@
 
 <details class="mt-4">
 
-    <summary class="btn btn-outline-primary">
+    <summary class="card-header">
         Notizen dieses Monats anzeigen
     </summary>
-
-    <div id="monthlyNotes" class="mt-3"></div>
-
+    <div class="card-body">
+        <div id="monthlyNotes" class="mt-3"></div>
+    </div>
 </details>
     
 </div>
