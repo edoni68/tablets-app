@@ -202,9 +202,20 @@
         </div>
     </div>
 </details>
+
+<div class="card mt-4">
+
+    <div class="card-header">
+        Monatsstatistik
+    </div>
+
+    <div class="card-body">
+        <div id="monthlyStats"></div>
+    </div>
+
+</div>
     
 </div>
-
 
     
 <script>
@@ -219,6 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loadTablets();
     renderCalendar();
     renderEntryList();
+    renderMonthlyStats();
 
 });
 
@@ -366,6 +378,7 @@ function deleteTablet(id) {
     loadTablets();
     renderCalendar();
     renderEntryList();
+    renderMonthlyStats();
 }
 
 function takeTablet() {
@@ -404,6 +417,7 @@ function takeTablet() {
 
     renderCalendar();
     renderEntryList();
+    renderMonthlyStats();
 
 }
 
@@ -432,6 +446,7 @@ function deleteEntry(index) {
 
     renderCalendar();
     renderEntryList();
+    renderMonthlyStats();
 }
 
 function renderCalendar() {
@@ -524,6 +539,86 @@ function renderCalendar() {
 
 }
 
+function renderMonthlyStats() {
+
+    const statsDiv =
+        document.getElementById("monthlyStats");
+
+    const tablets = getTablets();
+    const entries = getEntries();
+
+    const year =
+        currentDate.getFullYear();
+
+    const month =
+        currentDate.getMonth();
+
+    const daysInMonth =
+        new Date(year, month + 1, 0).getDate();
+
+    let html = "";
+
+    tablets.forEach(tablet => {
+
+        const daysTaken =
+            new Set(
+                entries
+                    .filter(entry => {
+
+                        const d = new Date(entry.date);
+
+                        return entry.name === tablet.name
+                            && d.getFullYear() === year
+                            && d.getMonth() === month;
+                    })
+                    .map(entry => entry.date)
+            ).size;
+
+        const percent =
+            Math.round(
+                (daysTaken / daysInMonth) * 100
+            );
+
+        html += `
+
+            <div class="mb-3">
+
+                <div class="d-flex justify-content-between">
+
+                    <strong>
+                        ${tablet.name}
+                        (${tablet.mg} mg)
+                    </strong>
+
+                    <span>
+                        ${daysTaken} von ${daysInMonth} Tagen
+                    </span>
+
+                </div>
+
+                <div class="progress">
+
+                    <div
+                        class="progress-bar"
+                        role="progressbar"
+                        style="width:${percent}%">
+
+                        ${percent}%
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+    });
+
+    statsDiv.innerHTML =
+        html || "Keine Medikamente vorhanden.";
+
+}
+    
 function renderEntryList() {
 
     const list =
