@@ -312,10 +312,18 @@ function loadTablets() {
             "list-group-item d-flex justify-content-between align-items-center";
 
         li.innerHTML = `
-            ${t.name}
-            <span class="badge bg-primary">
-                ${t.mg} mg
-            </span>
+            <div>
+                ${t.name}
+                <span class="badge bg-primary">
+                    ${t.mg} mg
+                </span>
+            </div>
+        
+            <button
+                class="btn btn-sm btn-danger"
+                onclick="deleteTablet(${t.id})">
+                <i class="bi bi-trash"></i>
+            </button>
         `;
 
         list.appendChild(li);
@@ -324,6 +332,22 @@ function loadTablets() {
 
 }
 
+function deleteTablet(id) {
+
+    if (!confirm("Medikament wirklich löschen?")) {
+        return;
+    }
+
+    let tablets = getTablets();
+
+    tablets = tablets.filter(
+        t => t.id !== id
+    );
+
+    saveTablets(tablets);
+
+    loadTablets();
+}
 
 function takeTablet() {
 
