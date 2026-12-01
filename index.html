@@ -756,13 +756,14 @@ function showDayDetails(dateStr) {
 
     if (dayNote) {
 
-        html += `
+       html += `
             <h6>Notiz</h6>
         
             <textarea
                 id="modalNote"
                 class="form-control"
-                rows="4">${dayNote ? dayNote.note : ''}</textarea>
+                rows="5"
+                placeholder="Notiz für diesen Tag eingeben...">${dayNote ? dayNote.note : ''}</textarea>
         
             <div class="mt-3">
         
@@ -775,14 +776,20 @@ function showDayDetails(dateStr) {
         
                 </button>
         
-                <button
-                    class="btn btn-danger ms-2"
-                    onclick="deleteModalNote('${dateStr}')">
-        
-                    <i class="bi bi-trash"></i>
-                    Löschen
-        
-                </button>
+                ${
+                    dayNote
+                        ? `
+                        <button
+                            class="btn btn-danger ms-2"
+                            onclick="deleteModalNote('${dateStr}')">
+            
+                            <i class="bi bi-trash"></i>
+                            Löschen
+            
+                        </button>
+                        `
+                        : ''
+                }
         
             </div>
         `;
