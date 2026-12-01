@@ -193,7 +193,7 @@
 
 </div>
 
-
+<div id="debug" class="alert alert-info"></div>
 <script>
 
 let currentDate = new Date();
@@ -208,6 +208,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+function debug(msg) {
+    document.getElementById('debug').innerHTML += msg + "<br>";
+}
 
 function getTablets() {
     return JSON.parse(
@@ -338,10 +341,7 @@ function takeTablet() {
     const entries =
         getEntries();
 
-    console.log(
-    "Aktuelles Datum im Feld:",
-    document.getElementById("takeDate").value
-);
+    alert("Gespeichertes Datum: " + date);
     
     entries.push({
 
