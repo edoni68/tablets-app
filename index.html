@@ -214,6 +214,16 @@
     </div>
 
 </div>
+
+<details class="mt-4">
+
+    <summary class="btn btn-outline-primary">
+        Notizen dieses Monats anzeigen
+    </summary>
+
+    <div id="monthlyNotes" class="mt-3"></div>
+
+</details>
     
 </div>
 
@@ -231,6 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderCalendar();
     renderEntryList();
     renderMonthlyStats();
+    renderMonthlyNotes();
 
 });
 
@@ -446,6 +457,7 @@ function changeMonth(direction) {
 
     renderCalendar();
     renderMonthlyStats();
+    renderMonthlyNotes();
 
 }
 
@@ -842,6 +854,7 @@ function saveModalNote(dateStr) {
     saveNotes(notes);
 
     renderCalendar();
+    renderMonthlyNotes();
 
     alert("Notiz gespeichert.");
 
@@ -862,6 +875,7 @@ function deleteModalNote(dateStr) {
     saveNotes(notes);
 
     renderCalendar();
+    renderMonthlyNotes();
 
     const modalElement =
         document.getElementById("dayModal");
@@ -875,6 +889,73 @@ function deleteModalNote(dateStr) {
 
 }
 
+function renderMonthlyNotes() {
+
+    const notesDiv =
+        document.getElementById("monthlyNotes");
+
+    const notes = getNotes();
+
+    const year =
+        currentDate.getFullYear();
+
+    const month =
+        currentDate.getMonth();
+
+    const monthNotes =
+        notes
+            .filter(note => {
+
+                const d =
+                    new Date(note.date);
+
+                return d.getFullYear() === year
+                    && d.getMonth() === month;
+
+            })
+            .sort((a, b) =>
+                a.date.localeCompare(b.date)
+            );
+
+    if (monthNotes.length === 0) {
+
+        notesDiv.innerHTML = `
+            <div class="text-muted">
+                Keine Notizen für diesen Monat vorhanden.
+            </div>
+        `;
+
+        return;
+    }
+
+    let html = '';
+
+    monthNotes.forEach(note => {
+
+        html += `
+            <div class="card mb-2">
+
+                <div class="card-body">
+
+                    <strong>
+                        <i class="bi bi-journal-text text-warning"></i>
+                        ${note.date}
+                    </strong>
+
+                    <div class="mt-2">
+                        ${note.note}
+                    </div>
+
+                </div>
+
+            </div>
+        `;
+
+    });
+
+    notesDiv.innerHTML = html;
+
+}
     
 </script>
 
