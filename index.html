@@ -637,28 +637,22 @@ function renderCalendar() {
             : '';
         
         col.innerHTML = `
-            <div class="card-body">
-
-            <div class="d-flex justify-content-between">
+            <div class="card calendar-day ${isToday ? 'today' : ''}">
+                <div class="card-body">
         
-                    <div class="day-number">
-                        ${day}
+                    <div class="d-flex justify-content-between">
+        
+                        <div class="day-number">
+                            ${day}
+                        </div>
+        
+                        ${noteIcon}
+        
                     </div>
-            
-                    ${noteIcon}
-            
+        
+                    ${badges}
+
                 </div>
-            
-                ${badges}
-            
-                ${
-                    dayNote
-                        ? `<small class="text-muted d-block mt-2">
-                                ${dayNote.note}
-                           </small>`
-                        : ''
-                }
-            
             </div>
         `;
 
