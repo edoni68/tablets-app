@@ -193,7 +193,21 @@
 
 </div>
 
-<div id="debug" class="alert alert-info"></div>
+<div class="card mt-4">
+
+    <div class="card-header">
+        Einnahme-Historie
+    </div>
+
+    <div class="card-body">
+
+        <ul id="entryList" class="list-group">
+        </ul>
+
+    </div>
+
+</div>
+    
 <script>
 
 let currentDate = new Date();
@@ -208,10 +222,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderEntryList();
 
 });
-
-function debug(msg) {
-    document.getElementById('debug').innerHTML += msg + "<br>";
-}
 
 function formatDate(date) {
     return date.getFullYear() + "-" +
@@ -381,7 +391,7 @@ function takeTablet() {
     const entries =
         getEntries();
 
-    alert("Gespeichertes Datum: " + date);
+    //alert("Gespeichertes Datum: " + date);
     
     entries.push({
 
