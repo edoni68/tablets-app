@@ -292,6 +292,18 @@
         </div>
     </div>
 </details>
+
+<details class="card mt-4">
+    <summary class="card-header d-flex justify-content-between">
+        <span>Jahresstatistik</span>
+        <span class="collapse-icon">
+            <i class="bi bi-chevron-down"></i>
+        </span>
+    </summary>
+    <div class="card-body">
+        <div id="yearlyStats"></div>
+    </div>
+</details>
     
 </div>
 
@@ -310,6 +322,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderEntryList();
     renderMonthlyStats();
     renderMonthlyNotes();
+    renderYearlyStats();
 
 });
 
@@ -537,6 +550,7 @@ function takeTablet() {
     renderCalendar();
     renderEntryList();
     renderMonthlyStats();
+    renderYearlyStats();
 
 }
 
@@ -550,6 +564,7 @@ function changeMonth(direction) {
     renderCalendar();
     renderMonthlyStats();
     renderMonthlyNotes();
+    renderYearlyStats();
 
 }
 
@@ -568,6 +583,7 @@ function deleteEntry(index) {
     renderCalendar();
     renderEntryList();
     renderMonthlyStats();
+    renderYearlyStats();
 }
 
 function renderCalendar() {
@@ -820,6 +836,67 @@ function renderMonthlyStats() {
 
     statsDiv.innerHTML =
         html || "Keine Medikamente vorhanden.";
+
+}
+
+function renderYearlyStats() {
+
+    const statsDiv =
+        document.getElementById(
+            "yearlyStats"
+        );
+
+    const tablets = getTablets();
+    const entries = getEntries();
+
+    const year =
+        currentDate.getFullYear();
+
+    let html = '';
+
+    tablets.forEach(tablet => {
+
+        const intakeCount =
+            entries.filter(entry => {
+
+                const d =
+                    new Date(entry.date);
+
+                return entry.name === tablet.name
+                    && d.getFullYear() === year;
+
+            }).length;
+
+        html += `
+
+            <div class="mb-3">
+
+                <strong>
+                    ${tablet.name}
+
+                    ${
+                        tablet.amount
+                            ? `(${tablet.amount} ${tablet.unit})`
+                            : ''
+                    }
+
+                </strong>
+
+                <br>
+
+                Einnahmen:
+                <span class="badge bg-primary">
+                    ${intakeCount}
+                </span>
+
+            </div>
+
+        `;
+
+    });
+
+    statsDiv.innerHTML =
+        html || "Keine Daten vorhanden.";
 
 }
     
