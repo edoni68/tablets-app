@@ -116,6 +116,14 @@
                     </select>
                 </div>
 
+                <div class="col-md-2">
+                    <input
+                        type="color"
+                        id="tabletColor"
+                        class="form-control form-control-color"
+                        value="#0d6efd">
+                </div>
+                
                 <div class="col-md-3">
                     <button
                         class="btn btn-success w-100"
@@ -358,6 +366,9 @@ function addTablet() {
     const unit =
         document.getElementById("tabletUnit").value;
 
+    const color =
+        document.getElementById("tabletColor").value;
+    
     if (!name) {
         alert("Bitte einen Medikamentennamen angeben.");
         return;
@@ -369,14 +380,16 @@ function addTablet() {
         id: Date.now(),
         name,
         amount,
-        unit
+        unit,
+        color
     });
 
     saveTablets(tablets);
 
     document.getElementById("tabletAmount").value = "";
     document.getElementById("tabletUnit").value = "";
-
+    document.getElementById("tabletColor").value = "#0d6efd";
+    
     loadTablets();
 
 }
@@ -423,7 +436,7 @@ function loadTablets() {
                 ${
                     t.amount
                         ? `
-                            <span class="badge bg-primary">
+                            <span class="badge" style="background-color:${t.color}">
                                 ${t.amount} ${t.unit}
                             </span>
                           `
@@ -503,7 +516,8 @@ function takeTablet() {
         date: date,
         name: tablet.name,
         amount: tablet.amount,
-        unit: tablet.unit
+        unit: tablet.unit,
+        color: tablet.color
     
     });
 
@@ -578,6 +592,8 @@ function renderCalendar() {
 
     const entries = getEntries();
 
+    const tablets = getTablets();
+    
     const notes = getNotes();
 
     for (let day = 1; day <= lastDay.getDate(); day++) {
@@ -609,19 +625,30 @@ function renderCalendar() {
         let badges = "";
 
         dayEntries.forEach(entry => {
-
+        
+            const tablet =
+                tablets.find(
+                    t => t.name === entry.name
+                );
+        
+            const color =
+                tablet?.color || "#6c757d";
+        
             badges += `
                 <span
-                class="badge bg-success badge-med">
-
-                ${entry.name}
-                ${entry.amount
-                    ? `(${entry.amount} ${entry.unit})`
-                    : ''}
-
+                    class="badge badge-med"
+                    style="background-color:${color}">
+        
+                    ${entry.name}
+                    ${
+                        entry.amount
+                            ? `(${entry.amount} ${entry.unit})`
+                            : ''
+                    }
+        
                 </span>
             `;
-
+        
         });
 
         const noteIcon =
@@ -784,12 +811,26 @@ function renderEntryList() {
         li.className =
             "list-group-item d-flex justify-content-between align-items-center";
 
+        const tablet =
+            getTablets().find(
+                t => t.name === entry.name
+            );
+
+        const color =
+            tablet?.color || "#6c757d";
+        
         li.innerHTML = `
             <div>
                 <strong>${entry.date}</strong>
                 <br>
         
-                ${entry.name}
+                <span
+                    class="badge"
+                    style="background-color:${color}">
+                
+                    ${entry.name}
+                
+                </span>
         
                 ${
                     entry.amount
