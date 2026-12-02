@@ -92,12 +92,28 @@
                         placeholder="Medikamentenname">
                 </div>
 
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <input
                         type="number"
-                        id="tabletMg"
+                        id="tabletAmount"
                         class="form-control"
-                        placeholder="mg">
+                        placeholder="Menge">
+                </div>
+                
+                <div class="col-md-2">
+                    <select
+                        id="tabletUnit"
+                        class="form-select">
+                
+                        <option value="">Keine</option>
+                        <option value="mg">mg</option>
+                        <option value="Tropfen">Tropfen</option>
+                        <option value="ml">ml</option>
+                        <option value="Beutel">Beutel</option>
+                        <option value="Hub">Hub</option>
+                        <option value="Stück">Stück</option>
+                
+                    </select>
                 </div>
 
                 <div class="col-md-3">
@@ -332,26 +348,30 @@ function addTablet() {
     const name =
         document.getElementById("tabletName").value.trim();
 
-    const mg =
-        document.getElementById("tabletMg").value.trim();
+    const amount =
+    document.getElementById("tabletAmount").value.trim();
 
-    if (!name || !mg) {
-        alert("Bitte Name und mg angeben.");
+    const unit =
+        document.getElementById("tabletUnit").value;
+
+    if (!name) {
+        alert("Bitte einen Medikamentennamen angeben.");
         return;
     }
 
     const tablets = getTablets();
 
-    tablets.push({
+        tablets.push({
         id: Date.now(),
         name,
-        mg
+        amount,
+        unit
     });
 
     saveTablets(tablets);
 
-    document.getElementById("tabletName").value = "";
-    document.getElementById("tabletMg").value = "";
+    document.getElementById("tabletAmount").value = "";
+    document.getElementById("tabletUnit").value = "";
 
     loadTablets();
 
@@ -378,7 +398,9 @@ function loadTablets() {
 
         option.value = t.id;
         option.textContent =
-            `${t.name} (${t.mg} mg)`;
+            t.amount
+                ? `${t.name} (${t.amount} ${t.unit})`
+                : t.name;
 
         select.appendChild(option);
 
@@ -391,16 +413,27 @@ function loadTablets() {
 
         li.innerHTML = `
             <div>
+        
                 ${t.name}
-                <span class="badge bg-primary">
-                    ${t.mg} mg
-                </span>
+        
+                ${
+                    t.amount
+                        ? `
+                            <span class="badge bg-primary">
+                                ${t.amount} ${t.unit}
+                            </span>
+                          `
+                        : ''
+                }
+        
             </div>
         
             <button
                 class="btn btn-sm btn-danger"
                 onclick="deleteTablet(${t.id})">
+        
                 <i class="bi bi-trash"></i>
+        
             </button>
         `;
 
@@ -465,8 +498,9 @@ function takeTablet() {
 
         date: date,
         name: tablet.name,
-        mg: tablet.mg
-
+        amount: tablet.amount,
+        unit: tablet.unit
+    
     });
 
     saveEntries(entries);
@@ -577,7 +611,9 @@ function renderCalendar() {
                 class="badge bg-success badge-med">
 
                 ${entry.name}
-                (${entry.mg} mg)
+                ${entry.amount
+                    ? `(${entry.amount} ${entry.unit})`
+                    : ''}
 
                 </span>
             `;
@@ -691,7 +727,11 @@ function renderMonthlyStats() {
 
                     <strong>
                         ${tablet.name}
-                        (${tablet.mg} mg)
+                        ${
+                            tablet.amount
+                                ? `(${tablet.amount} ${tablet.unit})`
+                                : ''
+                        }
                     </strong>
 
                     <span>
@@ -742,18 +782,27 @@ function renderEntryList() {
 
         li.innerHTML = `
             <div>
-                ${entry.date}
-                -
+                <strong>${entry.date}</strong>
+                <br>
+        
                 ${entry.name}
-                (${entry.mg} mg)
+        
+                ${
+                    entry.amount
+                        ? `<span class="badge bg-primary ms-1">
+                            ${entry.amount} ${entry.unit}
+                           </span>`
+                        : ''
+                }
+        
             </div>
-
+        
             <button
                 class="btn btn-sm btn-danger"
                 onclick="deleteEntry(${index})">
-
+        
                 <i class="bi bi-trash"></i>
-
+        
             </button>
         `;
 
@@ -795,7 +844,11 @@ function showDayDetails(dateStr) {
             html += `
                 <li>
                     ${entry.name}
-                    (${entry.mg} mg)
+                    ${
+                        entry.amount
+                            ? `(${entry.amount} ${entry.unit})`
+                            : ''
+                    }
                 </li>
             `;
 
