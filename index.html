@@ -62,6 +62,17 @@
     .collapse-icon {
         transition: transform 0.2s;
     }
+
+    .day-name {
+        font-size: 0.75rem;
+        color: #6c757d;
+        line-height: 1;
+    }
+    
+    .day-number {
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
     
 </style>
 </head>
@@ -601,6 +612,18 @@ function renderCalendar() {
         const current =
             new Date(year, month, day);
 
+        const isWeekend =
+            current.getDay() === 0 ||
+            current.getDay() === 6;
+        
+        const dayName =
+            current.toLocaleDateString(
+                'de-DE',
+                {
+                    weekday: 'short'
+                }
+            );
+        
         const dateStr = formatDate(current);
 
         const dayEntries =
@@ -674,11 +697,23 @@ function renderCalendar() {
                 <div class="card-body">
         
                     <div class="d-flex justify-content-between">
-        
+
+                        /*
                         <div class="day-number">
                             ${day}
                         </div>
-        
+                        */
+                        
+                        <div>
+                            <div class="day-name ${isWeekend ? 'text-danger' : 'text-muted'}">
+                                ${dayName}
+                            </div>
+                        
+                            <div class="day-number">
+                                ${day}
+                            </div>
+                        </div>
+                        
                         ${noteIcon}
         
                     </div>
