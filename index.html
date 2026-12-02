@@ -250,22 +250,6 @@
 <details class="card mt-4">
     <summary class="card-header d-flex justify-content-between">
         <span>
-            Einnahme-Historie anzeigen
-        </span>
-        <span class="collapse-icon">
-            <i class="bi bi-chevron-down"></i>
-        </span>
-    </summary>
-    <div class="card mt-2">
-        <div class="card-body">
-            <ul id="entryList" class="list-group"></ul>
-        </div>
-    </div>
-</details>
-
-<details class="card mt-4">
-    <summary class="card-header d-flex justify-content-between">
-        <span>
             Notizen dieses Monats
         </span>
         <span class="collapse-icon">
@@ -307,38 +291,66 @@
 
     <!-- Data Export -->
     <details class="card mt-4">
-    <summary class="card-header d-flex justify-content-between">
-        <span>JSON Export</span>
-        <span class="collapse-icon">
-            <i class="bi bi-chevron-down"></i>
-        </span>
-    </summary>
-    <div class="card-body">
-        <button
-            class="btn btn-outline-success"
-            onclick="exportData()">
-        
-            <i class="bi bi-download"></i>
-            Export
-        </button>
-    </div>
-</details>
+        <summary class="card-header d-flex justify-content-between">
+            <span>JSON Export</span>
+            <span class="collapse-icon">
+                <i class="bi bi-chevron-down"></i>
+            </span>
+        </summary>
+        <div class="card-body">
+            <button
+                class="btn btn-outline-success"
+                onclick="exportData()">
+            
+                <i class="bi bi-download"></i>
+                Export
+            </button>
+        </div>
+    </details>
     
 
     <!-- Data Import -->
-    <input
-    type="file"
-    id="importFile"
-    accept=".json"
-    class="form-control">
-
-    <button
-        class="btn btn-outline-primary"
-        onclick="importData()">
+    <details class="card mt-4">
+        <summary class="card-header d-flex justify-content-between">
+            <span>JSON Import</span>
+            <span class="collapse-icon">
+                <i class="bi bi-chevron-down"></i>
+            </span>
+        </summary>
+    <div class="card-body">
+        
+        <input
+            type="file"
+            id="importFile"
+            accept=".json"
+            class="form-control">
+        
+            <button
+                class="btn btn-outline-primary"
+                onclick="importData()">
+            
+                <i class="bi bi-upload"></i>
+                Import
+            </button> 
+        
+    </div>
+    </details>
     
-        <i class="bi bi-upload"></i>
-        Import
-    </button>
+    <details class="card mt-4">
+        <summary class="card-header d-flex justify-content-between">
+            <span>
+                Einnahme-Historie anzeigen
+            </span>
+            <span class="collapse-icon">
+                <i class="bi bi-chevron-down"></i>
+            </span>
+        </summary>
+        <div class="card mt-2">
+            <div class="card-body">
+                <ul id="entryList" class="list-group"></ul>
+            </div>
+        </div>
+    </details>
 
     
 </div>
