@@ -266,21 +266,6 @@
 <details class="card mt-4">
     <summary class="card-header d-flex justify-content-between">
         <span>
-            Monatsstatistik
-        </span>
-        <span class="collapse-icon">
-            <i class="bi bi-chevron-down"></i>
-        </span>
-    </summary>
-    <div class="card-body">
-        <div id="monthlyStats">
-        </div>
-    </div>
-</details>
-    
-<details class="card mt-4">
-    <summary class="card-header d-flex justify-content-between">
-        <span>
             Notizen dieses Monats
         </span>
         <span class="collapse-icon">
@@ -289,6 +274,21 @@
     </summary>
     <div class="card-body">
         <div id="monthlyNotes">
+        </div>
+    </div>
+</details>
+    
+<details class="card mt-4">
+    <summary class="card-header d-flex justify-content-between">
+        <span>
+            Monatsstatistik
+        </span>
+        <span class="collapse-icon">
+            <i class="bi bi-chevron-down"></i>
+        </span>
+    </summary>
+    <div class="card-body">
+        <div id="monthlyStats">
         </div>
     </div>
 </details>
@@ -304,6 +304,31 @@
         <div id="yearlyStats"></div>
     </div>
 </details>
+
+    <!-- Data Export -->
+    <button
+        class="btn btn-outline-success"
+        onclick="exportData()">
+    
+        <i class="bi bi-download"></i>
+        Export
+    </button>
+
+    <!-- Data Import -->
+    <input
+    type="file"
+    id="importFile"
+    accept=".json"
+    class="form-control">
+
+    <button
+        class="btn btn-outline-primary"
+        onclick="importData()">
+    
+        <i class="bi bi-upload"></i>
+        Import
+    </button>
+
     
 </div>
 
@@ -854,6 +879,12 @@ function renderYearlyStats() {
 
     let html = '';
 
+    html = `
+        <h5 class="mb-3">
+            Statistik für ${year}
+        </h5>
+    ` + html;
+    
     tablets.forEach(tablet => {
 
         const intakeCount =
@@ -1197,6 +1228,131 @@ function renderMonthlyNotes() {
 
     notesDiv.innerHTML = html;
 
+}
+
+function exportData() {
+
+    const data = {
+
+        tablets:
+            getTablets(),
+
+        entries:
+            getEntries(),
+
+        notes:
+            getNotes()
+
+    };
+
+    const blob =
+        new Blob(
+            [
+                JSON.stringify(
+                    data,
+                    null,
+                    2
+                )
+            ],
+            {
+                type:
+                "application/json"
+            }
+        );
+
+    const url =
+        URL.createObjectURL(blob);
+
+    const a =
+        document.createElement("a");
+
+    a.href = url;
+
+    a.download =
+        "medikamente.json";
+
+    a.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+function importData() {
+
+    const file =
+        document.getElementById(
+            'importFile'
+        ).files[0];
+
+    if (!file) {
+
+        alert(
+            'Datei auswählen'
+        );
+
+        return;
+    }
+
+    const reader =
+        new FileReader();
+
+    reader.onload =
+        function(event) {
+
+            const data =
+                JSON.parse(
+                    event.target.result
+                );
+
+            if (data.tablets) {
+
+                localStorage.setItem(
+                    'tablets',
+                    JSON.stringify(
+                        data.tablets
+                    )
+                );
+
+            }
+
+            if (data.entries) {
+
+                localStorage.setItem(
+                    'entries',
+                    JSON.stringify(
+                        data.entries
+                    )
+                );
+
+            }
+
+            if (data.notes) {
+
+                localStorage.setItem(
+                    'notes',
+                    JSON.stringify(
+                        data.notes
+                    )
+                );
+
+            }
+
+            loadTablets();
+            renderCalendar();
+            renderEntryList();
+            renderMonthlyStats();
+            renderMonthlyNotes();
+            renderYearlyStats();
+
+            alert(
+                "Import erfolgreich."
+            );
+
+        };
+
+    reader.readAsText(
+        file
+    );
 }
     
 </script>
