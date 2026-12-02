@@ -306,13 +306,24 @@
 </details>
 
     <!-- Data Export -->
-    <button
-        class="btn btn-outline-success"
-        onclick="exportData()">
+    <details class="card mt-4">
+    <summary class="card-header d-flex justify-content-between">
+        <span>JSON Export</span>
+        <span class="collapse-icon">
+            <i class="bi bi-chevron-down"></i>
+        </span>
+    </summary>
+    <div class="card-body">
+        <button
+            class="btn btn-outline-success"
+            onclick="exportData()">
+        
+            <i class="bi bi-download"></i>
+            Export
+        </button>
+    </div>
+</details>
     
-        <i class="bi bi-download"></i>
-        Export
-    </button>
 
     <!-- Data Import -->
     <input
