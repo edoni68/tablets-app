@@ -469,6 +469,17 @@ function addDropIntake(date, tabletName) {
     saveDropCounts(dropCounts);
 
     renderCalendar();
+
+    const badge =
+        document.getElementById(
+            `count-${date}-${tabletName}`
+        );
+
+    if (badge) {
+        badge.textContent =
+            dropCounts[date][tabletName] + "x";
+    }
+
 }
     
 function addTablet() {
@@ -1141,8 +1152,12 @@ dayEntries.forEach(entry => {
                                 <i class="bi bi-plus"></i>
                             </button>
         
-                            <span class="badge bg-success ms-1">
+                            <span
+                                id="count-${dateStr}-${entry.name}"
+                                class="badge bg-success ms-1">
+                            
                                 ${currentCount}x
+                            
                             </span>
                             `
                             : ''
