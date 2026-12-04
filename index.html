@@ -1107,7 +1107,10 @@ function showDayDetails(dateStr) {
 
 dayEntries.forEach(entry => {
 
-    const currentCount = dropCounts[dateStr]?.[entry.name] || 0;
+    const currentDropCount =
+    (dropCounts[dateStr] && dropCounts[dateStr][entry.name])
+    ? dropCounts[dateStr][entry.name]
+    : 0
 
             html += `
                 <li>
