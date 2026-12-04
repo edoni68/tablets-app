@@ -765,32 +765,39 @@ function renderCalendar() {
             const color =
                 tablet?.color || "#6c757d";
         
+            const dropCounts =
+                getDropCounts();
+        
+            const currentDropCount =
+                (dropCounts[dateStr] &&
+                 dropCounts[dateStr][entry.name])
+                ? dropCounts[dateStr][entry.name]
+                : 0;
+        
+            let displayText =
+                entry.name;
+        
+            if (entry.unit === "Tropfen") {
+        
+                displayText +=
+                    currentDropCount > 0
+                        ? ` (${currentDropCount} x ${entry.amount} Tropfen)`
+                        : ` (${entry.amount} Tropfen)`;
+        
+            }
+            else if (entry.amount) {
+        
+                displayText +=
+                    ` (${entry.amount} ${entry.unit})`;
+        
+            }
+        
             badges += `
                 <span
                     class="badge badge-med"
                     style="background-color:${color}">
         
-                    const dropCounts = getDropCounts();
-
-                    const currentDropCount =
-                        dropCounts[dateStr]?.[entry.name] || 0;
-                    
-                    let displayText = entry.name;
-                    
-                    if (entry.unit === "Tropfen") {
-                    
-                        displayText +=
-                            currentDropCount > 0
-                                ? ` (${currentDropCount} x ${entry.amount} Tropfen)`
-                                : ` (${entry.amount} Tropfen)`;
-                    
-                    }
-                    else if (entry.amount) {
-                    
-                        displayText +=
-                            ` (${entry.amount} ${entry.unit})`;
-                    
-                    }
+                    ${displayText}
         
                 </span>
             `;
