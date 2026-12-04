@@ -438,7 +438,39 @@ function saveEntries(data) {
     );
 
 }
-  
+
+function getDropCounts() {
+    return JSON.parse(
+        localStorage.getItem("dropCounts")
+    ) || {};
+}
+
+function saveDropCounts(data) {
+    localStorage.setItem(
+        "dropCounts",
+        JSON.stringify(data)
+    );
+}
+
+function addDropIntake(date, tabletName) {
+
+    const dropCounts = getDropCounts();
+
+    if (!dropCounts[date]) {
+        dropCounts[date] = {};
+    }
+
+    if (!dropCounts[date][tabletName]) {
+        dropCounts[date][tabletName] = 0;
+    }
+
+    dropCounts[date][tabletName]++;
+
+    saveDropCounts(dropCounts);
+
+    renderCalendar();
+}
+    
 function addTablet() {
 
     const name =
@@ -738,11 +770,26 @@ function renderCalendar() {
                     class="badge badge-med"
                     style="background-color:${color}">
         
-                    ${entry.name}
-                    ${
-                        entry.amount
-                            ? `(${entry.amount} ${entry.unit})`
-                            : ''
+                    const dropCounts = getDropCounts();
+
+                    const currentDropCount =
+                        dropCounts[dateStr]?.[entry.name] || 0;
+                    
+                    let displayText = entry.name;
+                    
+                    if (entry.unit === "Tropfen") {
+                    
+                        displayText +=
+                            currentDropCount > 0
+                                ? ` (${currentDropCount} x ${entry.amount} Tropfen)`
+                                : ` (${entry.amount} Tropfen)`;
+                    
+                    }
+                    else if (entry.amount) {
+                    
+                        displayText +=
+                            ` (${entry.amount} ${entry.unit})`;
+                    
                     }
         
                 </span>
@@ -1056,7 +1103,11 @@ function showDayDetails(dateStr) {
             <ul>
         `;
 
-        dayEntries.forEach(entry => {
+        const dropCounts = getDropCounts();
+
+dayEntries.forEach(entry => {
+
+    const currentCount = dropCounts[dateStr]?.[entry.name] || 0;
 
             html += `
                 <li>
@@ -1066,9 +1117,26 @@ function showDayDetails(dateStr) {
                             ? `(${entry.amount} ${entry.unit})`
                             : ''
                     }
+        
+                    ${
+                        entry.unit === "Tropfen"
+                            ? `
+                            <button
+                                class="btn btn-sm btn-primary ms-2"
+                                onclick="addDropIntake('${dateStr}','${entry.name}')">
+        
+                                <i class="bi bi-plus"></i>
+                            </button>
+        
+                            <span class="badge bg-success ms-1">
+                                ${currentCount}x
+                            </span>
+                            `
+                            : ''
+                    }
+        
                 </li>
             `;
-
         });
 
         html += "</ul>";
