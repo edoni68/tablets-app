@@ -481,6 +481,33 @@ function addDropIntake(date, tabletName) {
     }
 
 }
+
+function removeDropIntake(date, tabletName) {
+
+    const dropCounts = getDropCounts();
+
+    if (
+        dropCounts[date] &&
+        dropCounts[date][tabletName] > 0
+    ) {
+        dropCounts[date][tabletName]--;
+    }
+
+    saveDropCounts(dropCounts);
+
+    renderCalendar();
+
+    const badge =
+        document.getElementById(
+            `count-${date}-${tabletName}`
+        );
+
+    if (badge) {
+        badge.textContent =
+            dropCounts[date][tabletName] + "x";
+    }
+
+}
     
 function addTablet() {
 
@@ -1146,19 +1173,28 @@ dayEntries.forEach(entry => {
                         entry.unit === "Tropfen"
                             ? `
                             <button
-                                class="btn btn-sm btn-primary ms-2"
-                                onclick="addDropIntake('${dateStr}','${entry.name}')">
-        
-                                <i class="bi bi-plus"></i>
+                                class="btn btn-sm btn-danger ms-2"
+                                onclick="removeDropIntake('${dateStr}','${entry.name}')">
+                            
+                                <i class="bi bi-dash"></i>
+                            
                             </button>
-        
+                            
                             <span
                                 id="count-${dateStr}-${entry.name}"
-                                class="badge bg-success ms-1">
+                                class="badge bg-success ms-1 me-1">
                             
                                 ${currentCount}x
                             
                             </span>
+                            
+                            <button
+                                class="btn btn-sm btn-primary"
+                                onclick="addDropIntake('${dateStr}','${entry.name}')">
+                            
+                                <i class="bi bi-plus"></i>
+                            
+                            </button>
                             `
                             : ''
                     }
